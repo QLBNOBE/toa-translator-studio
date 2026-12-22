@@ -179,3 +179,4 @@ if __name__ == "__main__":
     test_end_to_end_pack_build_and_zip()
     test_real_jar_inspection_if_present()
     print("ALL_TESTS_PASSED=4/4")
+
