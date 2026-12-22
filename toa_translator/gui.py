@@ -9,8 +9,14 @@ import threading
 import tkinter as tk
 from tkinter import filedialog, messagebox
 from typing import Optional
+import webbrowser
 
 import customtkinter as ctk
+
+try:
+    from PIL import Image
+except ImportError:
+    Image = None
 
 from . import __app_name__, __version__
 from .languages import LANGUAGE_PRESETS, PRESETS_BY_UI_LABEL
@@ -37,10 +43,13 @@ class TranslatorStudioApp(ctk.CTk):
 
         self._build_ui()
 
+    def _asset_path(self, filename: str) -> Path:
+        base_dir = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent.parent))
+        return base_dir / "assets" / filename
+
     def _apply_window_icon(self) -> None:
         try:
-            base_dir = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent.parent))
-            ico_path = base_dir / "assets" / "app_icon.ico"
+            ico_path = self._asset_path("app_icon.ico")
             if ico_path.is_file():
                 ico_str = str(ico_path)
                 self.iconbitmap(default=ico_str)
@@ -69,6 +78,33 @@ class TranslatorStudioApp(ctk.CTk):
             font=ctk.CTkFont(size=12),
             text_color=("gray40", "gray70"),
         ).grid(row=1, column=0, padx=14, pady=(0, 10), sticky="w")
+
+        # GitHub profile button (top-right of header)
+        self._github_icon = None
+        gh_icon_path = self._asset_path("github_icon.png")
+        if Image is not None and gh_icon_path.is_file():
+            try:
+                pil_img = Image.open(gh_icon_path).convert("RGBA")
+                self._github_icon = ctk.CTkImage(light_image=pil_img, dark_image=pil_img, size=(20, 20))
+            except Exception:
+                self._github_icon = None
+
+        ctk.CTkButton(
+            header,
+            text="QLBNOBE",
+            image=self._github_icon,
+            compound="left",
+            width=118,
+            height=34,
+            corner_radius=8,
+            fg_color="#24292F",
+            hover_color="#32383F",
+            border_width=1,
+            border_color="#444C56",
+            font=ctk.CTkFont(size=13, weight="bold"),
+            cursor="hand2",
+            command=lambda: webbrowser.open("https://github.com/QLBNOBE"),
+        ).grid(row=0, column=1, rowspan=2, padx=14, pady=10, sticky="e")
 
         # Step 1: Game JAR & Output Folder
         sec1 = ctk.CTkFrame(self, corner_radius=10)
