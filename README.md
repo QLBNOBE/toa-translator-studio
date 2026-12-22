@@ -28,6 +28,7 @@ Created by **QLB** — [GitHub](https://github.com/QLBNOBE) · [itch.io](https:/
 
 ---
 
+
 ## Quick Start (Windows `.exe`)
 
 1. Download **`ToA-Translator-Studio.exe`** from [GitHub Releases](https://github.com/QLBNOBE/toa-translator-studio/releases) or [itch.io](https://f9j.itch.io).
