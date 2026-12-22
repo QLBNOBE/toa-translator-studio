@@ -33,3 +33,4 @@ When using the free Google Translate mode on ~38,000+ lines, occasional temporar
 - **Direct Contact & Custom Translation Requests:** `zxxz14371@gmail.com`
 - **Official Releases & Voluntary Support (Pay What You Want):** [f9j.itch.io](https://f9j.itch.io)
 - **Developer Profile:** [github.com/QLBNOBE](https://github.com/QLBNOBE)
+
