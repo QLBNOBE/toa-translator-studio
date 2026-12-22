@@ -1,7 +1,7 @@
 {
-  "mainmenu.begin": "ابدأ المغامرة",
-  "mainmenu.continue": "متابعة",
-  "mainmenu.load": "تحميل اللعبة",
-  "mainmenu.options": "الإعدادات",
-  "mainmenu.exit": "خروج"
+  "mainmenu.begin": "Start Adventure",
+  "mainmenu.continue": "Continue",
+  "mainmenu.load": "Load Game",
+  "mainmenu.options": "Settings",
+  "mainmenu.exit": "Exit"
 }
