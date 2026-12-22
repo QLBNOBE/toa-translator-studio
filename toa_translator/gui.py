@@ -510,3 +510,4 @@ class TranslatorStudioApp(ctk.CTk):
 def launch_gui() -> None:
     app = TranslatorStudioApp()
     app.mainloop()
+
